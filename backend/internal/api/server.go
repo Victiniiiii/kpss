@@ -43,16 +43,22 @@ func (s *Server) Routes() http.Handler {
 		})
 	})
 
-	// Admin paneli (lokal araç)
+	// Admin paneli: sayfa public (login gate'i gösterir),
+	// yalnızca /admin/api/* JWT + is_admin ister.
 	r.Route("/admin", func(r chi.Router) {
-		r.Use(s.adminAuth)
 		r.Get("/", s.handleAdminPanel)
-		r.Get("/api/konular", s.handleAdminKonular)
-		r.Get("/api/cikmis", s.handleAdminCikmis)
-		r.Get("/api/generated", s.handleAdminGenerated)
-		r.Post("/api/uretim", s.handleAdminUretim)
-		r.Get("/api/testler", s.handleAdminTestler)
-		r.Post("/api/testler", s.handleAdminTestOlustur)
+		r.Group(func(r chi.Router) {
+			r.Use(s.adminAuth)
+			r.Get("/api/konular", s.handleAdminKonular)
+			r.Get("/api/cikmis", s.handleAdminCikmis)
+			r.Get("/api/generated", s.handleAdminGenerated)
+			r.Get("/api/konu-istatistik", s.handleAdminKonuIstatistik)
+			r.Post("/api/uretim", s.handleAdminUretim)
+			r.Post("/api/uretim/kaydet", s.handleAdminUretimKaydet)
+			r.Get("/api/testler", s.handleAdminTestler)
+			r.Post("/api/testler", s.handleAdminTestOlustur)
+			r.Delete("/api/testler/{id}", s.handleAdminTestSil)
+		})
 	})
 
 	return r

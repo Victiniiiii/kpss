@@ -88,12 +88,12 @@ registerRoute('/coz', {
         questions = await buildQuiz(ders, konu);
       }
     } catch (e) {
-      container.innerHTML = `<div class="container"><p class="error">${escapeHtml((e as Error).message)}</p><a href="#/" class="btn-link">← Geri</a></div>`;
+      container.innerHTML = `<div class="container"><p class="error">${escapeHtml((e as Error).message)}</p><a href="/" data-link class="btn-link">← Geri</a></div>`;
       return;
     }
 
     if (questions.length === 0) {
-      container.innerHTML = `<div class="container"><p>Bu konuda çözülecek soru yok.</p><a href="#/" class="btn-link">← Geri</a></div>`;
+      container.innerHTML = `<div class="container"><p>Bu konuda çözülecek soru yok.</p><a href="/" data-link class="btn-link">← Geri</a></div>`;
       return;
     }
 

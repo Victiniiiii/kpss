@@ -1,1 +1,22 @@
-[]
+[
+	{
+		"id": "2006_vatandasilik_temelhakveozgurlukler_50",
+		"soru": "1982 Anayasası’na göre, suç ve cezalarla ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
+		"a": "Ölüm cezası ve genel müsadere cezası verilemez.",
+		"b": "Suçluluğu hükmen sabit oluncaya kadar kimse suçlu sayılamaz.",
+		"c": "Ceza sorumluluğu şahsidir.",
+		"d": "Kimse, işlendiği zaman yürürlükte bulunan kanunun suç saymadığı bir fiilden dolayı cezalandırılamaz.",
+		"e": "Bir kimse yalnızca sözleşmeden doğan bir yükümlülüğü yerine getirememekten dolayı da özgürlüğünden alıkonulabilir.",
+		"dogrucevap": "E"
+	},
+	{
+		"id": "2006_vatandasilik_temelhakveozgurlukler_56",
+		"soru": "1982 Anayasası’na göre, Türk vatandaşlığıyla ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
+		"a": "Türk Devleti’ne vatandaşlık bağı ile bağlı olan herkes Türk’tür.",
+		"b": "Türk babanın veya Türk ananın çocuğu Türk’tür.",
+		"c": "Hiçbir Türk, vatana bağlılıkla bağdaşmayan bir eylemde bulunmadıkça vatandaşlıktan çıkarılamaz.",
+		"d": "Vatandaşlıktan çıkarmayla ilgili karar ve işlemlere karşı yargı yolu kapalıdır.",
+		"e": "Vatandaşlık, kanunun gösterdiği şartlarla kazanılır ve ancak kanunda belirtilen hallerde kaybedilir.",
+		"dogrucevap": "D"
+	}
+]

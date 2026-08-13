@@ -116,6 +116,11 @@ body {
   letter-spacing: 0.04em;
 }
 
+.test-stats { font-weight: 600; }
+.test-stats .ok { color: #1a7f37; }
+.test-stats .bad { color: #cf222e; }
+.test-stats .muted { font-weight: 400; }
+
 .muted { color: var(--muted); }
 
 .btn {

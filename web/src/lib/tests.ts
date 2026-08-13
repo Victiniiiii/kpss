@@ -17,7 +17,6 @@ function mapRow(r: Record<string, unknown>): Test {
     konu: r.konu ? String(r.konu) : undefined,
     question_ids: (r.question_ids as unknown[])?.map(String) ?? [],
     duration_min: Number(r.duration_min ?? 0),
-    published: Boolean(r.published),
   };
 }
 
@@ -26,8 +25,7 @@ export async function loadTests(): Promise<Test[]> {
   if (sb) {
     const { data, error } = await sb
       .from('tests')
-      .select('id,isim,type,ders,konu,question_ids,duration_min,published')
-      .eq('published', true)
+      .select('id,isim,type,ders,konu,question_ids,duration_min')
       .order('created_at', { ascending: false });
     if (!error && data && data.length) {
       return (data as Record<string, unknown>[]).map(mapRow);
@@ -37,12 +35,24 @@ export async function loadTests(): Promise<Test[]> {
   const keys = Object.keys(testModules);
   if (!keys.length) return [];
   const mod = await testModules[keys[0]]();
-  return (mod.default ?? []).filter((t) => t.published);
+  return (mod.default ?? []) as Test[];
 }
 
 export async function loadTest(id: string): Promise<Test | undefined> {
   const tests = await loadTests();
   return tests.find((t) => t.id === id);
+}
+
+// Bir konuya ait quiz testleri (ders+konu eşleşmesi).
+export async function loadKonuTests(ders: string, konu: string): Promise<Test[]> {
+  const tests = await loadTests();
+  return tests.filter((t) => t.type === 'quiz' && t.ders === ders && t.konu === konu);
+}
+
+// Deneme testleri.
+export async function loadDenemeler(): Promise<Test[]> {
+  const tests = await loadTests();
+  return tests.filter((t) => t.type === 'deneme');
 }
 
 // Sorular generated havuzunda saklı; id'leri Question nesnesine çözer.

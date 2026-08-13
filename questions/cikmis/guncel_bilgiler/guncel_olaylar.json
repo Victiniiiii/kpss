@@ -1,1 +1,12 @@
-[]
+[
+	{
+		"id": "2006_guncelbilgiler_guncelolaylar_60",
+		"soru": "Avrupa Birliği (AB) üyesi olan aşağıdaki ülkelerden hangisi, AB’nin ortak para birimi olan Avro’yu kabul etmeyerek kendi ulusal para birimini kullanmaya devam etmektedir?",
+		"a": "Almanya",
+		"b": "Yunanistan",
+		"c": "İngiltere",
+		"d": "İtalya",
+		"e": "Belçika",
+		"dogrucevap": "C"
+	}
+]

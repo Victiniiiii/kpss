@@ -1,1 +1,22 @@
-[]
+[
+	{
+		"id": "2006_cografya_iklim_31",
+		"soru": "Türkiye’de iklimin aşağıdakilerden hangisi üzerinde etkisi olduğu söylenemez?",
+		"a": "Tarımsal etkinliklerin çeşitlilik göstermesi",
+		"b": "Akarsu rejimlerinin düzensiz olması",
+		"c": "Deniz turizmine elverişli sürenin bölgeler arasında farklılık göstermesi",
+		"d": "Bitki örtüsünün çeşitlilik göstermesi",
+		"e": "Jeolojik yapının çeşitlilik göstermesi",
+		"dogrucevap": "E"
+	},
+	{
+		"id": "2006_cografya_iklim_32",
+		"soru": "İklimleri göz önüne alındığında, aşağıdaki bölümlerin hangisinde nemli bölge toprakları görülmesi beklenir?",
+		"a": "Orta Fırat",
+		"b": "Orta Kızılırmak",
+		"c": "Ege",
+		"d": "Doğu Karadeniz",
+		"e": "Erzurum – Kars",
+		"dogrucevap": "D"
+	}
+]

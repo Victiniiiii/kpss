@@ -23,7 +23,6 @@ type Test struct {
 	Konu        string   `json:"konu,omitempty"` // quiz için karma? kullanılmıyor; deneme için boş
 	QuestionIDs []string `json:"question_ids"`
 	DurationMin int      `json:"duration_min"`
-	Published   bool     `json:"published"`
 }
 
 // Service, test oluşturma + tek-kullanım kilidini yönetir.
@@ -36,6 +35,15 @@ type Service struct {
 
 func NewService(store *questions.Store, sb *supabase.Client, devFile, csvPath string) *Service {
 	return &Service{store: store, sb: sb, devFile: devFile, csvPath: csvPath}
+}
+
+// SBSelect, Supabase REST sorgusunu doğrudan service_role ile çalıştırır
+// (RLS bypass — admin yetki kontrolleri için). sb nil ise hata döner.
+func (s *Service) SBSelect(table, query string, out any) error {
+	if s.sb == nil {
+		return fmt.Errorf("Supabase yapılandırılmadı")
+	}
+	return s.sb.Select(table, query, out)
 }
 
 // UsedIDs, tüm öğelerden kullanılmış soru id'lerini toplar.
@@ -149,7 +157,6 @@ func (s *Service) Save(t *Test, createdBy string) error {
 		}
 	} else {
 		t.ID = "dev-" + fmt.Sprintf("%d", time.Now().UnixNano())
-		t.Published = true
 	}
 
 	return s.saveToDevFile(t)
@@ -181,7 +188,7 @@ func (s *Service) saveToSupabase(t *Test, createdBy string) error {
 		Ders        string   `json:"ders"`
 		Konu        *string  `json:"konu"`
 		QuestionIDs []string `json:"question_ids"`
-		Published   bool     `json:"published"`
+		Published   bool     `json:"published"` // tüm testler otomatik yayınlanır
 		CreatedBy   *string  `json:"created_by,omitempty"`
 	}
 
@@ -190,7 +197,7 @@ func (s *Service) saveToSupabase(t *Test, createdBy string) error {
 		Type:        t.Type,
 		Ders:        t.Ders,
 		QuestionIDs: t.QuestionIDs,
-		Published:   t.Published,
+		Published:   true,
 	}
 	if t.Konu != "" {
 		row.Konu = &t.Konu
@@ -211,6 +218,30 @@ func (s *Service) saveToSupabase(t *Test, createdBy string) error {
 	return nil
 }
 
+// Delete, testi Supabase'ten ve dev-tests.json'dan kaldırır.
+// Supabase yoksa yalnızca lokal dev-tests.json güncellenir.
+func (s *Service) Delete(id string) error {
+	if s.sb != nil {
+		if err := s.sb.Delete("tests", "id=eq."+id); err != nil {
+			return err
+		}
+	}
+
+	dev := s.ListDev()
+	out := make([]Test, 0, len(dev))
+	for _, t := range dev {
+		if t.ID == id {
+			continue
+		}
+		out = append(out, t)
+	}
+	data, err := json.MarshalIndent(out, "", "\t")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(s.devFile, data, 0o644)
+}
+
 // ListAll, lokal dev-tests.json içeriğini döner (Supabase bilgisi olmadan).
 func (s *Service) ListDev() []Test {
 	raw, err := os.ReadFile(s.devFile)
@@ -226,7 +257,7 @@ func (s *Service) ListDev() []Test {
 
 // ListRemote, doğrudan DB üzerinden testleri okur (Supabase CLI dışında, lokal araç).
 func (s *Service) ListRemote(ctx context.Context, pool *pgxpool.Pool) ([]Test, error) {
-	rows, err := pool.Query(ctx, `select id, isim, type, ders, coalesce(konu,''), question_ids, duration_min, published from public.tests order by created_at desc`)
+	rows, err := pool.Query(ctx, `select id, isim, type, ders, coalesce(konu,''), question_ids, duration_min from public.tests order by created_at desc`)
 	if err != nil {
 		return nil, err
 	}
@@ -236,7 +267,7 @@ func (s *Service) ListRemote(ctx context.Context, pool *pgxpool.Pool) ([]Test, e
 	for rows.Next() {
 		var t Test
 		var qids []byte
-		if err := rows.Scan(&t.ID, &t.Isim, &t.Type, &t.Ders, &t.Konu, &qids, &t.DurationMin, &t.Published); err != nil {
+		if err := rows.Scan(&t.ID, &t.Isim, &t.Type, &t.Ders, &t.Konu, &qids, &t.DurationMin); err != nil {
 			return nil, err
 		}
 		_ = json.Unmarshal(qids, &t.QuestionIDs)

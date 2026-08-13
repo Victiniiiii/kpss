@@ -1,1 +1,22 @@
-[]
+[
+	{
+		"id": "2006_vatandasilik_idarehukuku_52",
+		"soru": "1982 Anayasası’na göre, aşağıdakilerden hangisi tüzük çıkarabilir?",
+		"a": "Bakanlar Kurulu",
+		"b": "Sayıştay",
+		"c": "Bakanlıklar",
+		"d": "Cumhurbaşkanı",
+		"e": "Kamu tüzel kişileri",
+		"dogrucevap": "A"
+	},
+	{
+		"id": "2006_vatandasilik_idarehukuku_54",
+		"soru": "Aşağıdakilerden hangisi, yerel yönetimler içinde yer almaz?",
+		"a": "İl özel idaresi",
+		"b": "İlçe idaresi",
+		"c": "Belediye idaresi",
+		"d": "Büyükşehir belediyesi",
+		"e": "Köy idaresi",
+		"dogrucevap": "B"
+	}
+]

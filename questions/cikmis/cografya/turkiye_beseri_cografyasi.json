@@ -1,1 +1,32 @@
-[]
+[
+	{
+		"id": "2006_cografya_turkiyebesericografyasi_34",
+		"soru": "Aşağıdakilerden hangisi, Türkiye’de nüfus dağılışı üzerinde en az etkilidir?",
+		"a": "Ulaşımın gelişmişliği",
+		"b": "Endüstri kuruluşlarının dağılışı",
+		"c": "Enerji üretim merkezlerine yakınlık",
+		"d": "Ticaretin gelişmişliği",
+		"e": "Verimli tarım alanlarının genişliği",
+		"dogrucevap": "C"
+	},
+	{
+		"id": "2006_cografya_turkiyebesericografyasi_47",
+		"soru": "Aşağıdaki körfezlerin hangisinde, endüstri kuruluşlarının oluşturduğu çevre kirliliği nedeniyle deniz turizmi diğerlerinden daha az gelişmiştir?",
+		"a": "İzmit",
+		"b": "Gökova",
+		"c": "Edremit",
+		"d": "Antalya",
+		"e": "İskenderun",
+		"dogrucevap": "A"
+	},
+	{
+		"id": "2006_cografya_turkiyebesericografyasi_48",
+		"soru": "Aşağıdaki ören yerlerinden hangisi, İç Anadolu Bölgesi’nde yer almaz?",
+		"a": "Çatalhöyük",
+		"b": "Gordion",
+		"c": "Göreme",
+		"d": "Perge",
+		"e": "Kültepe",
+		"dogrucevap": "D"
+	}
+]

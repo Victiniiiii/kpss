@@ -16,9 +16,17 @@ func (s *Server) handleAdminPanel(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	data := struct {
-		DevMode bool
+		DevMode      bool
+		AuthNeeds    bool // dev değilse email/password girişi + JWT gerekir
+		SupabaseURL  string
+		SupabaseAnon string
+		SiteURL      string
 	}{
-		DevMode: s.cfg.AdminDevMode,
+		DevMode:      s.cfg.AdminDevMode,
+		AuthNeeds:    !s.cfg.AdminDevMode && s.cfg.SupabaseJWTSecret != "",
+		SupabaseURL:  s.cfg.SupabaseURL,
+		SupabaseAnon: s.cfg.SupabaseAnonKey,
+		SiteURL:      s.cfg.SiteURL,
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	_ = tmpl.Execute(w, data)

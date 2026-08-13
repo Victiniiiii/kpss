@@ -1,1 +1,22 @@
-[]
+[
+	{
+		"id": "2006_cografya_nufusveyerlesme_58",
+		"soru": "Aşağıdakilerden hangisi Türkiye’den beyin göçünü önlemek için alınması gereken önlemlerden biri değildir?",
+		"a": "Bilimsel araştırmalara daha fazla önem verilmesi",
+		"b": "Ücretlerin artırılması",
+		"c": "Çalışma koşullarının iyileştirilmesi",
+		"d": "Üniversitelerin geliştirilmesi",
+		"e": "Yabancı ülkelerden bilim adamları getirilmesi",
+		"dogrucevap": "E"
+	},
+	{
+		"id": "2006_cografya_nufusveyerlesme_35",
+		"soru": "Türkiye’de kırsal nüfus oranı azalırken kentsel nüfus oranının artmasında aşağıdakilerden hangisi etkili değildir?",
+		"a": "Tarımda makineleşmenin hızlanması",
+		"b": "Tarım gelirlerinin artması",
+		"c": "Kentlerde iş olanaklarının fazla olması",
+		"d": "Kentlerde eğitim ve sağlık kuruluşlarının fazla olması",
+		"e": "Arazinin miras yoluyla parçalanması",
+		"dogrucevap": "B"
+	}
+]

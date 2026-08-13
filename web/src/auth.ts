@@ -25,17 +25,17 @@ export async function getSessionUser(): Promise<User | null> {
   return data.session?.user ?? null;
 }
 
-export async function signUp(email: string, password: string) {
-  const sb = getSupabase();
-  if (!sb) return { user: null, error: new Error('Supabase yapılandırılmadı') };
-  const { data, error } = await sb.auth.signUp({ email, password });
-  return { user: data.user, error };
-}
-
 export async function signIn(email: string, password: string) {
   const sb = getSupabase();
   if (!sb) return { user: null, error: new Error('Supabase yapılandırılmadı') };
   const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  return { user: data.user, error };
+}
+
+export async function signUp(email: string, password: string) {
+  const sb = getSupabase();
+  if (!sb) return { user: null, error: new Error('Supabase yapılandırılmadı') };
+  const { data, error } = await sb.auth.signUp({ email, password });
   return { user: data.user, error };
 }
 

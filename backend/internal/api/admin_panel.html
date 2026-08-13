@@ -12,6 +12,9 @@ header { padding:18px 24px; border-bottom:1px solid var(--line); display:flex; a
 header h1 { font-size:18px; margin:0; }
 .badge { font-size:12px; padding:3px 8px; border-radius:20px; background:#2a3450; color:var(--muted); }
 .badge.dev { background:#3a2f1a; color:#ffd166; }
+.header-right { margin-left:auto; display:flex; align-items:center; gap:12px; }
+.home-link { font-size:13px; color:var(--acc); text-decoration:none; }
+.home-link:hover { text-decoration:underline; }
 main { max-width:1100px; margin:24px auto; padding:0 24px; display:grid; gap:24px; }
 section { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px; }
 section h2 { margin:0 0 16px; font-size:15px; color:var(--muted); font-weight:600; }
@@ -24,7 +27,7 @@ button { background:var(--acc); border:none; color:#fff; cursor:pointer; font-we
 button:hover { filter:brightness(1.1); }
 button:disabled { opacity:.5; cursor:not-allowed; }
 .btn-ghost { background:transparent; border:1px solid var(--line); color:var(--text); }
-pre { background:#0f1420; border:1px solid var(--line); border-radius:7px; padding:12px; font-size:12px; overflow:auto; max-height:260px; white-space:pre-wrap; }
+.pre { background:#0f1420; border:1px solid var(--line); border-radius:7px; padding:12px; font-size:12px; overflow:auto; max-height:260px; white-space:pre-wrap; }
 table { width:100%; border-collapse:collapse; font-size:13px; }
 th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
 th { color:var(--muted); font-weight:600; }
@@ -34,15 +37,60 @@ th { color:var(--muted); font-weight:600; }
 .row { display:flex; gap:10px; align-items:center; }
 .row input, .row select { margin:0; }
 .muted { color:var(--muted); font-size:12px; }
+.stat-line { margin-top:10px; font-size:13px; color:var(--muted); }
+.draft-item { border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:12px; }
+.draft-item.rejected { opacity:.5; border-color:var(--err); }
+.draft-q { font-size:14px; margin-bottom:8px; }
+.draft-opts { display:grid; gap:4px; font-size:13px; }
+.draft-opts .dogru { color:var(--ok); font-weight:600; }
+.draft-actions { margin-top:10px; display:flex; gap:10px; align-items:center; }
+.draft-actions .btn-sm { width:auto; padding:6px 14px; margin:0; font-size:13px; }
+.btn-sm { width:auto; padding:6px 14px; margin:0; font-size:13px; }
+.btn-kabul { background:var(--ok); }
+.btn-red { background:var(--err); }
+#login-gate { max-width:420px; margin:80px auto; text-align:center; }
+#login-gate .btn { max-width:260px; margin:0 auto; }
+#access-denied { max-width:420px; margin:80px auto; text-align:center; }
+#access-denied h2 { margin-bottom:10px; }
+#email-goster { font-size:13px; color:var(--muted); }
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; z-index:50; }
+.modal-overlay.show { display:flex; }
+.modal { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px; max-width:400px; width:90%; }
+.modal h3 { margin:0 0 10px; font-size:15px; }
+.modal p { font-size:14px; color:var(--text); margin:0 0 16px; line-height:1.5; word-break:break-word; }
+.modal .status { margin:0 0 10px; }
+.modal-actions { display:flex; gap:10px; justify-content:flex-end; }
+.modal-actions button { width:auto; padding:8px 18px; margin:0; }
 </style>
 </head>
 <body>
 <header>
+  <a href="{{.SiteURL}}" class="home-link">← Siteye Dön</a>
   <h1>KPSS Admin Paneli</h1>
   {{if .DevMode}}<span class="badge dev">DEV MOD (kimlik doğrulaması kapalı)</span>{{else}}<span class="badge">Auth aktif</span>{{end}}
+  <div class="header-right">
+    <span id="email-goster"></span>
+  </div>
 </header>
 
-<main>
+{{if .AuthNeeds}}
+<div id="login-gate" class="panel-gate">
+  <h2>Yönetici Girişi</h2>
+  <p class="muted">Bu panelle işlem yapmak için admin üyeliğinle giriş yapmalısın (is_admin gerekli).</p>
+  <input id="login-email" type="email" placeholder="E-posta" required style="margin-bottom:8px">
+  <input id="login-password" type="password" placeholder="Şifre" required style="margin-bottom:8px">
+  <button id="btn-login" class="btn">Giriş Yap</button>
+  <div class="status" id="login-status"></div>
+</div>
+<div id="access-denied" style="display:none">
+  <h1>Erişiminiz yok</h1>
+  <p class="muted">Bu sayfa yalnızca yönetici üyeler içindir. Admin yetkisine sahip değilsiniz.</p>
+  <button id="btn-logout2" class="btn">Çıkış Yap</button>
+</div>
+<main id="panel" style="display:none">
+{{else}}
+<main id="panel">
+{{end}}
   <!-- AI Üretim -->
   <section>
     <h2>AI Benzer Soru Üret</h2>
@@ -56,10 +104,6 @@ th { color:var(--muted); font-weight:600; }
         <select id="konu"></select>
       </div>
     </div>
-    <div style="margin-top:12px">
-      <label>Kaynak Soru (çıkmış)</label>
-      <select id="kaynak"></select>
-    </div>
     <div style="margin-top:12px" class="row">
       <div style="flex:0 0 120px">
         <label>Adet</label>
@@ -67,31 +111,59 @@ th { color:var(--muted); font-weight:600; }
       </div>
       <div style="flex:1">
         <label>&nbsp;</label>
-        <button id="btn-uretim">Üret ve Kaydet</button>
+        <button id="btn-uretim">Üret (Onay için önizle)</button>
       </div>
     </div>
     <div class="status" id="uretim-status"></div>
-    <pre id="uretim-cikti" style="display:none"></pre>
+    <div id="draft-listesi" style="margin-top:14px"></div>
+    <div id="draft-kaydet-alani" style="display:none;margin-top:6px">
+      <button id="btn-draft-kaydet" class="btn">Seçilenleri Kaydet</button>
+    </div>
   </section>
 
-  <!-- Test Oluştur -->
+  <!-- Quiz Oluştur -->
   <section>
-    <h2>Test Oluştur</h2>
+    <h2>Quiz Oluştur (Konu Testi)</h2>
     <div style="margin-bottom:14px">
-      <label>Test Adı</label>
-      <input id="test-isim" placeholder="Örn: Türkçe Paragraf 1">
+      <label>Test Adı (otomatik)</label>
+      <input id="quiz-isim" placeholder="Ders + Konu seçince otomatik dolar">
     </div>
     <div class="grid">
       <div>
-        <button id="btn-quiz">Quiz Oluştur (15 soru)</button>
-        <div class="muted" style="margin-top:6px">Seçili ders/konudan, kullanılmamış sorular</div>
+        <label>Ders</label>
+        <select id="quiz-ders"></select>
       </div>
       <div>
-        <button id="btn-deneme">Deneme Oluştur</button>
-        <div class="muted" style="margin-top:6px">sorudagilimi.csv dağılımına göre</div>
+        <label>Konu</label>
+        <select id="quiz-konu"></select>
       </div>
     </div>
-    <div class="status" id="test-status"></div>
+    <div style="margin-top:12px" class="row">
+      <div style="flex:0 0 120px">
+        <label>Soru Adedi</label>
+        <input id="quiz-adet" type="number" min="1" value="10">
+      </div>
+      <div style="flex:1">
+        <label>&nbsp;</label>
+        <button id="btn-quiz">Quiz Oluştur</button>
+      </div>
+    </div>
+    <div class="stat-line" id="quiz-stats"></div>
+    <div class="status" id="quiz-status"></div>
+  </section>
+
+  <!-- Deneme Oluştur -->
+  <section>
+    <h2>Deneme Oluştur</h2>
+    <div style="margin-bottom:14px">
+      <label>Test Adı</label>
+      <input id="deneme-isim" placeholder="Örn: 2026 Deneme 1">
+    </div>
+    <div style="max-width:260px">
+      <button id="btn-deneme">Deneme Oluştur</button>
+      <div class="muted" style="margin-top:6px">sorudagilimi.csv dağılımına göre, kullanılmamış sorulardan</div>
+    </div>
+    <div class="status" id="deneme-status"></div>
   </section>
 
   <!-- Testler -->
@@ -102,96 +174,371 @@ th { color:var(--muted); font-weight:600; }
   </section>
 </main>
 
+<!-- Silme onay modalı -->
+<div id="sil-modal" class="modal-overlay">
+  <div class="modal">
+    <h3>Testi Sil</h3>
+    <p id="sil-modal-text">Bu testi silmek istediğine emin misin?</p>
+    <div class="status err" id="sil-modal-status"></div>
+    <div class="modal-actions">
+      <button id="btn-sil-iptal" class="btn-ghost">Vazgeç</button>
+      <button id="btn-sil-onay" class="btn-red">Sil</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $ = (id) => document.getElementById(id);
-const state = { ders: '', konu: '' };
+const state = { ders: '', konu: '', draft: [], quizDers: '', quizKonu: '', quizMax: 15, quizIsimManual: false, testler: [] };
+const TOKEN_KEY = 'kpss_admin_token';
+
+function authToken() {
+  return localStorage.getItem(TOKEN_KEY) || '';
+}
+
+let authNeeds = {{if .AuthNeeds}}true{{else}}false{{end}};
 
 async function api(path, opts = {}) {
-  const res = await fetch(path, {
-    headers: { 'Content-Type': 'application/json' },
-    ...opts,
-  });
+  const headers = { 'Content-Type': 'application/json' };
+  const token = authToken();
+  if (token) headers.Authorization = 'Bearer ' + token;
+  const res = await fetch(path, { ...opts, headers });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 403) {
+    gostorErisimYok();
+    throw new Error('Erişiminiz yok');
+  }
+  if (res.status === 401 && authNeeds) {
+    gostorLogin();
+    throw new Error('Giriş gerekiyor');
+  }
   if (!res.ok) throw new Error(data.error || 'İstek başarısız');
   return data;
 }
 
-async function doldurKonular() {
+// Supabase email/password (yalnızca auth gerekliyken yüklenir)
+let sb = null;
+{{if .AuthNeeds}}
+function initSupabase() {
+  if (sb) return;
+  const url = '{{.SupabaseURL}}';
+  const anon = '{{.SupabaseAnon}}';
+  if (!url || !anon) {
+    $('login-status') && ($('login-status').textContent = 'Supabase yapılandırılmamış (SUPABASE_URL/ANON_KEY).');
+    return;
+  }
+  sb = supabase.createClient(url, anon);
+}
+{{end}}
+
+async function emailGoster() {
+  if (!authNeeds) return;
+  initSupabase();
+  if (!sb) return;
+  const { data } = await sb.auth.getSession();
+  const mail = data.session?.user?.email;
+  $('email-goster').textContent = mail ? mail : '';
+}
+
+async function gostorLogin() {
+  if (!authNeeds) return;
+  const gate = $('login-gate'); if (!gate) return;
+  gate.style.display = 'block';
+  $('access-denied') && ($('access-denied').style.display = 'none');
+  $('panel').style.display = 'none';
+}
+async function gostorPanel() {
+  if (!authNeeds) return;
+  $('login-gate').style.display = 'none';
+  $('access-denied') && ($('access-denied').style.display = 'none');
+  $('panel').style.display = '';
+}
+async function gostorErisimYok() {
+  if (!authNeeds) return;
+  $('login-gate').style.display = 'none';
+  const ad = $('access-denied'); if (!ad) return;
+  ad.style.display = 'block';
+  $('panel').style.display = 'none';
+}
+
+// Oturum açıldıysa token'ı sakla, emaili göster ve paneli yükle
+async function restoreSession() {
+  if (!authNeeds) return;
+  initSupabase();
+  if (!sb) return;
+  const { data } = await sb.auth.getSession();
+  if (data.session) {
+    localStorage.setItem(TOKEN_KEY, data.session.access_token);
+    await emailGoster();
+    await gostorPanel();
+    await baslat();
+  } else {
+    await gostorLogin();
+  }
+}
+
+$('btn-login') && $('btn-login').addEventListener('click', async () => {
+  initSupabase();
+  if (!sb) return;
+  const email = $('login-email').value.trim();
+  const password = $('login-password').value;
+  if (!email || !password) { $('login-status').textContent = 'E-posta ve şifre gerekli'; return; }
+  const st = $('login-status');
+  st.textContent = 'Giriş yapılıyor...';
+  const btn = $('btn-login');
+  btn.disabled = true;
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  btn.disabled = false;
+  if (error) { st.textContent = error.message; return; }
+  if (!data.session) { st.textContent = 'Oturum alınamadı'; return; }
+  localStorage.setItem(TOKEN_KEY, data.session.access_token);
+  await emailGoster();
+  await gostorPanel();
+  await baslat();
+});
+
+$('btn-logout2') && $('btn-logout2').addEventListener('click', async () => {
+  if (sb) await sb.auth.signOut().catch(() => {});
+  localStorage.removeItem(TOKEN_KEY);
+  location.reload();
+});
+
+// Oturum yoksa login gate göster; varsa paneli dene.
+(async () => {
+  if (!authNeeds) {
+    await baslat();
+    return;
+  }
+  await restoreSession();
+})();
+
+// ---- Ders/Konu doldurma (iki bağımsız state seti: AI üretim + quiz) ----
+async function doldurKonular(selectId, mapKey) {
   const topics = await api('/admin/api/konular');
   const dersler = [...new Set(topics.map(t => t.ders))];
-  const dersSel = $('ders');
-  dersSel.innerHTML = '';
+  const sel = $(selectId);
+  sel.innerHTML = '';
   for (const d of dersler) {
     const opt = document.createElement('option');
     opt.value = d; opt.textContent = d;
-    dersSel.appendChild(opt);
+    sel.appendChild(opt);
   }
   if (dersler.length) {
-    state.ders = dersler[0];
-    doldurKonularIcin();
+    state[mapKey] = dersler[0];
+    doldurKonularIcin(selectId.replace('ders', 'konu'), mapKey);
   }
 }
 
-async function doldurKonularIcin() {
+async function doldurKonularIcin(konuSelectId, mapKey) {
   const topics = await api('/admin/api/konular');
-  const konular = topics.filter(t => t.ders === state.ders).map(t => t.konu);
-  const konuSel = $('konu');
+  const ders = state[mapKey];
+  const dersKey = mapKey === 'ders' ? 'ders' : 'quizDers';
+  const konular = topics.filter(t => t.ders === state[dersKey]).map(t => t.konu);
+  const konuSel = $(konuSelectId);
   konuSel.innerHTML = '';
   for (const k of konular) {
     const opt = document.createElement('option');
-    opt.value = k; opt.textContent = k + ` (cikmis + generated)`;
+    opt.value = k; opt.textContent = k;
     konuSel.appendChild(opt);
   }
-  state.konu = konular[0] || '';
-  await doldurKaynak();
-}
-
-async function doldurKaynak() {
-  if (!state.ders || !state.konu) { $('kaynak').innerHTML = ''; return; }
-  const sorular = await api(`/admin/api/cikmis?ders=${encodeURIComponent(state.ders)}&konu=${encodeURIComponent(state.konu)}`);
-  const kaynakSel = $('kaynak');
-  kaynakSel.innerHTML = '';
-  if (!sorular.length) {
-    kaynakSel.innerHTML = '<option value="">Bu konuda çıkmış soru yok</option>';
-    return;
-  }
-  for (const q of sorular) {
-    const opt = document.createElement('option');
-    opt.value = q.id;
-    opt.textContent = q.soru.slice(0, 80);
-    kaynakSel.appendChild(opt);
+  const konuKey = konuSelectId === 'konu' ? 'konu' : 'quizKonu';
+  state[konuKey] = konular[0] || '';
+  if (konuSelectId === 'quiz-konu') {
+    await quizIstatistik();
+    quizOtomatikIsim();
   }
 }
 
-$('ders').addEventListener('change', () => { state.ders = $('ders').value; doldurKonularIcin(); });
-$('konu').addEventListener('change', () => { state.konu = $('konu').value; doldurKaynak(); });
+// ---- Quiz adı otomatik üretme: "Coğrafya Doğal Afetler Testi 1" ----
+const DERS_ADI = { cografya: 'Coğrafya', guncel_bilgiler: 'Güncel Bilgiler', guncelbilgiler: 'Güncel Bilgiler', matematik: 'Matematik', tarih: 'Tarih', turkce: 'Türkçe', vatandaslik: 'Vatandaşlık' };
 
+function slugAdi(slug) {
+  if (DERS_ADI[slug]) return DERS_ADI[slug];
+  return String(slug).split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
+
+function quizOtomatikIsim() {
+  const el = $('quiz-isim');
+  // Kullanıcı elle boş olmayan bir isim yazdıysa üzerine yazma.
+  if (state.quizIsimManual && el.value.trim() !== '') return;
+  const ders = state.quizDers;
+  const konu = state.quizKonu;
+  if (!ders || !konu) return;
+
+  const base = `${slugAdi(ders)} ${slugAdi(konu)} Testi`;
+  const esc = base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp('^' + esc + ' (\\d+)$');
+  let enBuyuk = 0;
+  for (const t of state.testler) {
+    const m = String(t.isim || '').match(re);
+    if (m) enBuyuk = Math.max(enBuyuk, parseInt(m[1], 10));
+  }
+  el.value = `${base} ${enBuyuk + 1}`;
+}
+
+$('quiz-isim').addEventListener('input', () => { state.quizIsimManual = true; });
+
+$('ders').addEventListener('change', () => { state.ders = $('ders').value; doldurKonularIcin('konu', 'ders'); });
+$('konu').addEventListener('change', () => { state.konu = $('konu').value; });
+$('quiz-ders').addEventListener('change', () => { state.quizDers = $('quiz-ders').value; doldurKonularIcin('quiz-konu', 'quizDers'); });
+$('quiz-konu').addEventListener('change', () => { state.quizKonu = $('quiz-konu').value; quizIstatistik(); quizOtomatikIsim(); });
+
+// ---- AI Üretim (taslak + kabul/red) ----
 $('btn-uretim').addEventListener('click', async () => {
   const btn = $('btn-uretim');
   btn.disabled = true;
-  const st = $('uretim-status'); const cikti = $('uretim-cikti');
+  const st = $('uretim-status');
   st.className = 'status'; st.textContent = 'Üretiliyor (AI yanıtı bekleniyor)...';
   try {
     const qs = await api('/admin/api/uretim', {
       method: 'POST',
       body: JSON.stringify({
-        kaynak_kimlik: $('kaynak').value,
         ders: state.ders,
         konu: state.konu,
         adet: parseInt($('adet').value, 10) || 1,
       }),
     });
+    state.draft = qs.map(q => ({ ...q, kabul: true }));
+    renderDraft();
     st.className = 'status ok';
-    st.textContent = `${qs.length} soru üretildi ve kaydedildi.`;
-    cikti.style.display = 'block';
-    cikti.textContent = JSON.stringify(qs.map(q => ({ id: q.id, soru: q.soru, dogru: q.dogrucevap })), null, 2);
-    yukleTestler();
+    st.textContent = `${qs.length} soru üretildi. İnceleyip Kabul/Red edin.`;
   } catch (e) {
     st.className = 'status err';
     st.textContent = e.message;
-    cikti.style.display = 'none';
   } finally {
     btn.disabled = false;
+  }
+});
+
+const SECENEK = ['a', 'b', 'c', 'd', 'e'];
+
+function renderDraft() {
+  const el = $('draft-listesi');
+  const kaydet = $('draft-kaydet-alani');
+  const kabulSay = state.draft.filter(q => q.kabul).length;
+  if (!state.draft.length) {
+    el.innerHTML = '';
+    kaydet.style.display = 'none';
+    return;
+  }
+
+  el.innerHTML = '';
+  state.draft.forEach((q, i) => {
+    const item = document.createElement('div');
+    item.className = 'draft-item' + (q.kabul ? '' : ' rejected');
+    const dogru = q.dogrucevap ? q.dogrucevap.toUpperCase() : '';
+    const opts = SECENEK.map(l => {
+      const v = q[l];
+      const cls = l.toUpperCase() === dogru ? ' class="dogru"' : '';
+      return `<div${cls}>${l.toUpperCase()}) ${escapeHtml(v || '')}${l.toUpperCase() === dogru ? ' ✓' : ''}</div>`;
+    }).join('');
+    item.innerHTML = `
+      <div class="draft-q">${escapeHtml(q.soru)}</div>
+      <div class="draft-opts">${opts}</div>
+      <div class="draft-actions">
+        <button class="btn-sm btn-kabul" data-i="${i}">✓ Kabul</button>
+        <button class="btn-sm btn-red" data-i="${i}">✗ Red</button>
+        <span class="muted">${q.id}</span>
+      </div>`;
+    item.querySelector('.btn-kabul').addEventListener('click', () => {
+      state.draft[i].kabul = true;
+      renderDraft();
+    });
+    item.querySelector('.btn-red').addEventListener('click', () => {
+      state.draft[i].kabul = false;
+      renderDraft();
+    });
+    el.appendChild(item);
+  });
+
+  kaydet.style.display = kabulSay ? 'block' : 'none';
+  $('btn-draft-kaydet').textContent = `Seçilenleri Kaydet (${kabulSay})`;
+}
+
+$('btn-draft-kaydet').addEventListener('click', async () => {
+  const kabul = state.draft.filter(q => q.kabul);
+  if (!kabul.length) return;
+  const btn = $('btn-draft-kaydet');
+  btn.disabled = true;
+  const st = $('uretim-status');
+  st.className = 'status'; st.textContent = 'Kaydediliyor...';
+  try {
+    const saved = await api('/admin/api/uretim/kaydet', {
+      method: 'POST',
+      body: JSON.stringify({ ders: state.ders, konu: state.konu, sorular: kabul }),
+    });
+    st.className = 'status ok';
+    st.textContent = `${saved.length} soru kaydedildi.`;
+    state.draft = [];
+    renderDraft();
+    await quizIstatistik();
+    await yukleTestler();
+  } catch (e) {
+    st.className = 'status err';
+    st.textContent = e.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// ---- Quiz istatistikleri ----
+async function quizIstatistik() {
+  const st = $('quiz-stats');
+  if (!state.quizDers || !state.quizKonu) { st.textContent = ''; return; }
+  try {
+    const s = await api(`/admin/api/konu-istatistik?ders=${encodeURIComponent(state.quizDers)}&konu=${encodeURIComponent(state.quizKonu)}`);
+    state.quizMax = Math.max(s.kullanilmamis, 0);
+    const adet = $('quiz-adet');
+    adet.max = state.quizMax || 10;
+    if (parseInt(adet.value, 10) > state.quizMax) adet.value = state.quizMax || 10;
+    st.textContent = `Kullanılmamış soru: ${s.kullanilmamis} (bu konuda ${s.generated} generated) · Bu konudaki test: ${s.test_sayisi}`;
+  } catch {
+    st.textContent = '';
+  }
+}
+
+$('btn-quiz').addEventListener('click', async () => {
+  const st = $('quiz-status');
+  st.className = 'status'; st.textContent = 'Oluşturuluyor...';
+  try {
+    const body = {
+      tip: 'quiz',
+      isim: $('quiz-isim').value || 'Quiz',
+      ders: state.quizDers,
+      konu: state.quizKonu,
+      adet: parseInt($('quiz-adet').value, 10) || 10,
+    };
+    const t = await api('/admin/api/testler', { method: 'POST', body: JSON.stringify(body) });
+    st.className = 'status ok';
+    st.textContent = `Quiz oluşturuldu: ${t.isim} (${(t.question_ids || []).length} soru, id=${t.id})`;
+    $('quiz-isim').value = '';
+    state.quizIsimManual = false;
+    await quizIstatistik();
+    await yukleTestler();
+    quizOtomatikIsim();
+  } catch (e) {
+    st.className = 'status err';
+    st.textContent = e.message;
+  }
+});
+
+$('btn-deneme').addEventListener('click', async () => {
+  const st = $('deneme-status');
+  st.className = 'status'; st.textContent = 'Oluşturuluyor...';
+  try {
+    const t = await api('/admin/api/testler', {
+      method: 'POST',
+      body: JSON.stringify({ tip: 'deneme', isim: $('deneme-isim').value || 'Deneme' }),
+    });
+    st.className = 'status ok';
+    st.textContent = `Deneme oluşturuldu: ${t.isim} (${(t.question_ids || []).length} soru, id=${t.id})`;
+    $('deneme-isim').value = '';
+    await quizIstatistik();
+    await yukleTestler();
+  } catch (e) {
+    st.className = 'status err';
+    st.textContent = e.message;
   }
 });
 
@@ -199,8 +546,9 @@ async function yukleTestler() {
   const el = $('test-listesi');
   try {
     const tests = await api('/admin/api/testler');
+    state.testler = tests;
     if (!tests.length) { el.innerHTML = '<div class="muted">Henüz test yok.</div>'; return; }
-    let html = '<table><tr><th>Ad</th><th>Tip</th><th>Ders</th><th>Konu</th><th>Soru</th><th>ID</th></tr>';
+    let html = '<table><tr><th>Ad</th><th>Tip</th><th>Ders</th><th>Konu</th><th>Soru</th><th>ID</th><th></th></tr>';
     for (const t of tests) {
       html += `<tr>
         <td>${escapeHtml(t.isim)}</td>
@@ -209,51 +557,76 @@ async function yukleTestler() {
         <td>${escapeHtml(t.konu || '-')}</td>
         <td>${(t.question_ids || []).length}</td>
         <td class="muted">${escapeHtml(t.id)}</td>
+        <td><button class="btn-sm btn-red" data-sil-id="${escapeHtml(t.id)}" data-sil-isim="${escapeHtml(t.isim)}">Sil</button></td>
       </tr>`;
     }
     html += '</table>';
     el.innerHTML = html;
+    el.querySelectorAll('[data-sil-id]').forEach(btn => {
+      btn.addEventListener('click', () => testSil(btn.dataset.silId, btn.dataset.silIsim));
+    });
   } catch (e) {
     el.innerHTML = `<div class="status err">${escapeHtml(e.message)}</div>`;
   }
 }
 
-async function testOlustur(tip) {
-  const st = $('test-status');
-  st.className = 'status'; st.textContent = 'Oluşturuluyor...';
-  try {
-    const body = { tip, isim: $('test-isim').value || (tip === 'quiz' ? 'Quiz' : 'Deneme') };
-    if (tip === 'quiz') {
-      body.ders = state.ders;
-      body.konu = state.konu;
-    }
-    const t = await api('/admin/api/testler', { method: 'POST', body: JSON.stringify(body) });
-    st.className = 'status ok';
-    st.textContent = `Test oluşturuldu: ${t.isim} (${(t.question_ids || []).length} soru, id=${t.id})`;
-    $('test-isim').value = '';
-    yukleTestler();
-  } catch (e) {
-    st.className = 'status err';
-    st.textContent = e.message;
-  }
+// ---- Test silme (onay modalı) ----
+let silHedef = null;
+function testSil(id, isim) {
+  silHedef = id;
+  $('sil-modal-text').textContent = `"${isim}" testini silmek istediğine emin misin? Bu işlem geri alınamaz.`;
+  const st = $('sil-modal-status');
+  st.textContent = '';
+  const onay = $('btn-sil-onay');
+  onay.disabled = false;
+  onay.textContent = 'Sil';
+  $('sil-modal').classList.add('show');
 }
+function kapatSilModal() {
+  silHedef = null;
+  $('sil-modal-status').textContent = '';
+  $('sil-modal').classList.remove('show');
+}
+$('btn-sil-iptal').addEventListener('click', kapatSilModal);
+$('sil-modal').addEventListener('click', (e) => { if (e.target === $('sil-modal')) kapatSilModal(); });
+$('btn-sil-onay').addEventListener('click', async () => {
+  if (!silHedef) return;
+  const btn = $('btn-sil-onay');
+  const st = $('sil-modal-status');
+  btn.disabled = true;
+  btn.textContent = 'Siliniyor...';
+  st.className = 'status err'; st.textContent = '';
+  try {
+    await api('/admin/api/testler/' + encodeURIComponent(silHedef), { method: 'DELETE' });
+    kapatSilModal();
+    await quizIstatistik();
+    await yukleTestler();
+  } catch (e) {
+    st.textContent = e.message;
+    btn.disabled = false;
+    btn.textContent = 'Sil';
+  }
+});
 
-$('btn-quiz').addEventListener('click', () => testOlustur('quiz'));
-$('btn-deneme').addEventListener('click', () => testOlustur('deneme'));
 $('btn-yenile').addEventListener('click', yukleTestler);
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-(async () => {
+async function baslat() {
   try {
-    await doldurKonular();
+    await doldurKonular('ders', 'ders');
+    await doldurKonular('quiz-ders', 'quizDers');
     await yukleTestler();
+    quizOtomatikIsim();
   } catch (e) {
+    // Erişim reddi zaten gösterildiyse genel hata metnini basma.
+    const ad = $('access-denied');
+    if (ad && ad.style.display === 'block') return;
     document.body.innerHTML = `<div style="padding:40px;color:var(--err)">Panel yüklenemedi: ${escapeHtml(e.message)}</div>`;
   }
-})();
+}
 </script>
 </body>
 </html>

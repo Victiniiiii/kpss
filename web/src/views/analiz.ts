@@ -42,7 +42,7 @@ registerRoute('/analiz', {
     if (!authEnabled()) {
       msg.outerHTML = `
         <p class="muted">Analiz için üyelik gerekli — Supabase yapılandırılmadı.</p>
-        <a href="#/" class="btn-link">← Ana sayfa</a>`;
+        <a href="/" data-link class="btn-link">← Ana sayfa</a>`;
       return;
     }
 
@@ -50,14 +50,14 @@ registerRoute('/analiz', {
     try {
       satirlar = await api.analiz();
     } catch (e) {
-      container.innerHTML = `<div class="container"><p class="error">${escapeHtml((e as Error).message)}</p><a href="#/" class="btn-link">← Geri</a></div>`;
+      container.innerHTML = `<div class="container"><p class="error">${escapeHtml((e as Error).message)}</p><a href="/" data-link class="btn-link">← Geri</a></div>`;
       return;
     }
 
     if (!satirlar.length) {
       container.innerHTML = `
         <div class="container">
-          <header class="topbar"><h1>Analiz</h1><a href="#/" class="btn-link">← Ana sayfa</a></header>
+<header class="topbar"><h1>Analiz</h1><a href="/" data-link class="btn-link">← Ana sayfa</a></header>
           <p class="muted">Henüz analiz verisi yok — önce bir test çözüp sonucu kaydedin.</p>
         </div>`;
       return;
@@ -92,7 +92,7 @@ registerRoute('/analiz', {
 
     container.innerHTML = `
       <div class="container">
-        <header class="topbar"><h1>Analiz</h1><a href="#/" class="btn-link">← Ana sayfa</a></header>
+        <header class="topbar"><h1>Analiz</h1><a href="/" data-link class="btn-link">← Ana sayfa</a></header>
         <div class="sonuc-ozet">
           <div><span class="big">${toplamD}</span> Doğru</div>
           <div><span class="big bad">${toplamY}</span> Yanlış</div>

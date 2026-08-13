@@ -29,12 +29,23 @@ export const api = {
   health: () => apiRequest<{ status: string; db: string }>('/api/v1/health'),
   denemeDagilimi: () => apiRequest<Distribution[]>('/api/v1/deneme-dagilimi'),
   analiz: () => apiRequest<AnalizSatir[]>('/api/v1/analiz'),
+  attemptsList: () => apiRequest<Attempt[]>('/api/v1/attempts'),
   attempts: (p: AttemptPayload) =>
     apiRequest<{ status: string }>('/api/v1/attempts', {
       method: 'POST',
       body: JSON.stringify(p),
     }),
 };
+
+export interface Attempt {
+  test_id: string;
+  correct: number;
+  wrong: number;
+  blank: number;
+  net: number;
+  test_isim?: string;
+  created_at?: string;
+}
 
 export interface AnalizSatir {
   ders: string;

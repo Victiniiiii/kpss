@@ -1,1 +1,42 @@
-[]
+[
+	{
+		"id": "2006_vatandasilik_anayasahukuku_49",
+		"soru": "I. Anayasa Mahkemesi Başkanı\nII. TBMM Başkanı\nIII. Başbakan\nIV. Cumhurbaşkanı\n\n1982 Anayasası’na göre, yukarıdakilerden hangilerini doğrudan TBMM seçer?",
+		"a": "Yalnız I",
+		"b": "Yalnız III",
+		"c": "I ve II",
+		"d": "II ve IV",
+		"e": "III ve IV",
+		"dogrucevap": "D"
+	},
+	{
+		"id": "2006_vatandasilik_anayasahukuku_53",
+		"soru": "1982 Anayasası’na göre, Devlet Denetleme Kurulu Başkanı aşağıdakilerden hangisi tarafından atanır?",
+		"a": "TBMM Başkanı",
+		"b": "Başbakan",
+		"c": "Cumhurbaşkanı",
+		"d": "Hâkimler ve Savcılar Yüksek Kurulu",
+		"e": "Anayasa Mahkemesi Başkanı",
+		"dogrucevap": "C"
+	},
+	{
+		"id": "2006_vatandasilik_anayasahukuku_55",
+		"soru": "Bir ülkede belli bir zamanda yürürlükte olan hukuk kurallarından sadece yazılı olanlara ne ad verilir?",
+		"a": "Kamusal hukuk",
+		"b": "Tarihi hukuk",
+		"c": "Dogmatik hukuk",
+		"d": "Tabii hukuk",
+		"e": "Mevzu hukuk",
+		"dogrucevap": "E"
+	},
+	{
+		"id": "2006_vatandasilik_anayasahukuku_57",
+		"soru": "Aşağıdakilerden hangisi hukuk devletinin şartlarından biri değildir?",
+		"a": "Temel hak ve özgürlüklerin güvence altına alınması",
+		"b": "Kanunların anayasaya uygunluğunun denetimi",
+		"c": "Devlet başkanının yasama organınca seçilmesi",
+		"d": "İdarenin yargısal denetiminin yapılması",
+		"e": "Yargı bağımsızlığı",
+		"dogrucevap": "C"
+	}
+]

@@ -1,1 +1,12 @@
-[]
+[
+	{
+		"id": "2006_vatandasilik_devletinyapisi_51",
+		"soru": "I. Cumhurbaşkanı\nII. TBMM Başkanı\nIII. Başbakan\nIV. Bakanlar Kurulu\n\n1982 Anayasası’na göre, yukarıdakilerden hangileri tatil veya ara verme sırasında TBMM’yi doğrudan doğruya toplantıya çağırabilir?",
+		"a": "I ve II",
+		"b": "I ve III",
+		"c": "II ve III",
+		"d": "II ve IV",
+		"e": "III ve IV",
+		"dogrucevap": "A"
+	}
+]

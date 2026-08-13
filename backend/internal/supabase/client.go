@@ -66,3 +66,12 @@ func (c *Client) Select(table, q string, out any) error {
 	}
 	return c.do(req, out)
 }
+
+// Delete, filtreye uyan satırları siler. filter: URL query (ör. "id=eq.<uuid>").
+func (c *Client) Delete(table, filter string) error {
+	req, err := http.NewRequest("DELETE", c.baseURL+"/rest/v1/"+table+"?"+filter, nil)
+	if err != nil {
+		return err
+	}
+	return c.do(req, nil)
+}

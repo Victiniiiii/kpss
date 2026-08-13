@@ -1,1 +1,52 @@
-[]
+[
+	{
+		"id": "2006_cografya_turkiyeekonomikcografyasi_41",
+		"soru": "Doğu Karadeniz ve Erzurum-Kars bölümlerinde büyükbaş hayvancılığın yaygın olarak yapılmasında aşağıdakilerden hangisinin etkili olduğu söylenebilir?",
+		"a": "Elverişli çayırların bulunması",
+		"b": "Nüfus yoğunluğunun fazla olması",
+		"c": "Tarım alanlarının sınırlı olması",
+		"d": "Kente göçün fazla olması",
+		"e": "Akarsu ağının sık olması",
+		"dogrucevap": "A"
+	},
+	{
+		"id": "2006_cografya_turkiyeekonomikcografyasi_42",
+		"soru": "Türkiye’de bazı balıklar mevsimine göre Karadeniz ile Ege Denizi arasındaki göçleri sırasında avlanmaktadır.\n\nCoğrafi konumları göz önüne alındığında, aşağıdaki yerlerin hangisinde mevsimlik göçleri sırasında avlanan balık miktarının diğerlerinden daha fazla olması beklenir?",
+		"a": "Yalova",
+		"b": "Mudanya",
+		"c": "Gelibolu",
+		"d": "Gemlik",
+		"e": "Bandırma",
+		"dogrucevap": "C"
+	},
+	{
+		"id": "2006_cografya_turkiyeekonomikcografyasi_43",
+		"soru": "Türkiye’de endüstri ürünleri dışsatımı yıldan yıla artmaktadır.\n\nBu durumun temel nedeni aşağıdakilerden hangisidir?",
+		"a": "Yurtiçi tüketimin azalması",
+		"b": "Taşımacılığın hızlı ve gelişmiş olması",
+		"c": "Kalifiye işçi sayısının artması",
+		"d": "Hammadde üretiminde artış olması",
+		"e": "Ürünlerin uluslararası standartlara ulaşması",
+		"dogrucevap": "E"
+	},
+	{
+		"id": "2006_cografya_turkiyeekonomikcografyasi_45",
+		"soru": "Haritada numaralarla gösterilen yerlerin hangilerinde doğalgazla çalışan termik santral vardır?",
+		"a": "I ve II",
+		"b": "I ve V",
+		"c": "II ve III",
+		"d": "III ve IV",
+		"e": "IV ve V",
+		"dogrucevap": "A"
+	},
+	{
+		"id": "2006_cografya_turkiyeekonomikcografyasi_46",
+		"soru": "Aşağıdaki grafikte, 2000 yılında Türkiye’deki petrol tüketiminin sektörlere dağılışı gösterilmiştir.\n\nYalnızca bu grafikteki bilgilere dayanarak aşağıdaki yargılardan hangisine ulaşılamaz?",
+		"a": "Tüketilen petrolün yarısına yakını ulaştırma sektöründe kullanılmaktadır.",
+		"b": "Tüketilen petrolün bir kısmı yerli kaynaklardan sağlanmaktadır.",
+		"c": "Petrolden elektrik enerjisi sağlanmaktadır.",
+		"d": "Petrolün bir kısmı ham petrol arıtımında kullanılmaktadır.",
+		"e": "Isıtmada tüketilen petrol miktarı, tarım sektöründe tüketilene yakındır.",
+		"dogrucevap": "B"
+	}
+]

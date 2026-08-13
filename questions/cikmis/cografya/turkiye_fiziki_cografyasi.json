@@ -1,1 +1,22 @@
-[]
+[
+	{
+		"id": "2006_cografya_turkiyefizikicografyasi_33",
+		"soru": "Aşağıdaki göllerden hangisi, bir koy önünün dalgalarla taşınan kumlar tarafından kapatılması sonucu oluşmuştur?",
+		"a": "Beyşehir Gölü",
+		"b": "Tortum Gölü",
+		"c": "Büyük Çekmece Gölü",
+		"d": "İznik Gölü",
+		"e": "Kuş Gölü",
+		"dogrucevap": "C"
+	},
+	{
+		"id": "2006_cografya_turkiyefizikicografyasi_44",
+		"soru": "Karadeniz ve Akdeniz bölgelerini iç kesimlere bağlayan karayollarının yapım maliyetinin yüksek olmasında aşağıdakilerden hangisinin etkili olduğu söylenebilir?",
+		"a": "Yerleşim merkezlerinin çokluğu",
+		"b": "Bitki örtüsünün çeşitliliği",
+		"c": "Kar yağışlarının çokluğu",
+		"d": "Tarım etkinliklerinin fazlalığı",
+		"e": "Engebenin fazlalığı",
+		"dogrucevap": "E"
+	}
+]

@@ -14,7 +14,7 @@ export function registerAuthViews() {
             <button type="submit">Giriş</button>
             <p id="error" class="error"></p>
           </form>
-          <p style="margin-top:1rem"><a href="#/kayit" data-link>Henüz üye değil misin? Kayıt ol</a></p>
+          <p style="margin-top:1rem"><a href="/kayit" data-link>Henüz üye değil misin? Kayıt ol</a></p>
         </div>`;
 
       const form = container.querySelector<HTMLFormElement>('#login-form')!;
@@ -44,7 +44,7 @@ export function registerAuthViews() {
             <button type="submit">Kayıt</button>
             <p id="error" class="error"></p>
           </form>
-          <p style="margin-top:1rem"><a href="#/giris" data-link>Zaten üye misin? Giriş yap</a></p>
+          <p style="margin-top:1rem"><a href="/giris" data-link>Zaten üye misin? Giriş yap</a></p>
         </div>`;
 
       const form = container.querySelector<HTMLFormElement>('#signup-form')!;
@@ -76,11 +76,11 @@ export async function renderUserBar(container: HTMLElement) {
       <button id="logout" class="btn-link">Çıkış</button>`;
     bar.querySelector('#logout')!.addEventListener('click', async () => {
       await signOut();
-      window.location.hash = '/';
+      navigate('/');
     });
   } else {
-    bar.innerHTML = `<a href="#/giris" data-link>Giriş</a>
-      <a href="#/kayit" data-link>Kayıt</a>`;
+    bar.innerHTML = `<a href="/giris" data-link>Giriş</a>
+      <a href="/kayit" data-link>Kayıt</a>`;
   }
 
   container.appendChild(bar);

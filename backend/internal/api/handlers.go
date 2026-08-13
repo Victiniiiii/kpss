@@ -45,7 +45,7 @@ func (s *Server) authMiddleware(next http.Handler) http.Handler {
 			return
 		}
 
-		userID, err := auth.VerifyHS256(token, s.cfg.SupabaseJWTSecret)
+		userID, err := auth.VerifySupabase(token, s.cfg.SupabaseJWTSecret, s.cfg.SupabaseURL)
 		if err != nil {
 			writeError(w, http.StatusUnauthorized, "geçersiz token")
 			return

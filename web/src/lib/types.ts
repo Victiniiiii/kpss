@@ -34,5 +34,4 @@ export interface Test {
   konu?: string;           // quiz için (omitempty)
   question_ids: string[];
   duration_min: number;
-  published: boolean;
 }

@@ -4,6 +4,7 @@ import './views/home';
 import './views/coz';
 import './views/sonuc';
 import './views/analiz';
+import './views/konu';
 
 registerAuthViews();
 

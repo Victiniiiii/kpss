@@ -1,1 +1,12 @@
-[]
+[
+	{
+		"id": "2006_guncelbilgiler_uluslararasiiliskiler_59",
+		"soru": "Aşağıdakilerden hangisi Birleşmiş Milletler’e bağlı kuruluşlardan biri değildir?",
+		"a": "Gıda ve Tarım Örgütü (FAO)",
+		"b": "Ekonomik İşbirliği ve Kalkınma Teşkilatı (OECD)",
+		"c": "Dünya Sağlık Örgütü (WHO)",
+		"d": "Kalkınma Programı (UNDP)",
+		"e": "Uluslararası Çalışma Örgütü (ILO)",
+		"dogrucevap": "B"
+	}
+]

@@ -19,6 +19,7 @@ type Config struct {
 	GeminiModel         string
 	AdminDevMode        bool
 	DevTestsPath        string
+	SiteURL             string
 }
 
 func Load() (*Config, error) {
@@ -37,6 +38,7 @@ func Load() (*Config, error) {
 		GeminiModel:         getEnv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
 		AdminDevMode:        os.Getenv("ADMIN_DEV_MODE") == "true",
 		DevTestsPath:        getEnv("DEV_TESTS_PATH", "../web/src/data/dev-tests.json"),
+		SiteURL:             getEnv("SITE_URL", "http://localhost:5173"),
 	}
 
 	// Supabase/DB olmadan da local çalışma desteklenir.

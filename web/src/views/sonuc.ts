@@ -12,7 +12,7 @@ registerRoute('/sonuc', {
       container.innerHTML = `
         <div class="container">
           <p>Henüz çözülmüş bir test yok.</p>
-          <a href="#/" class="btn-link">← Ana sayfa</a>
+<a href="/" data-link class="btn-link">← Ana sayfa</a>
         </div>`;
       return;
     }
@@ -42,7 +42,7 @@ registerRoute('/sonuc', {
 
     container.innerHTML = `
       <div class="container">
-        <header class="topbar"><h1>Sonuç</h1><a href="#/" class="btn-link">← Ana sayfa</a></header>
+        <header class="topbar"><h1>Sonuç</h1><a href="/" data-link class="btn-link">← Ana sayfa</a></header>
         <div class="sonuc-ozet">
           <div><span class="big">${result.correct}</span> Doğru</div>
           <div><span class="big bad">${result.wrong}</span> Yanlış</div>
