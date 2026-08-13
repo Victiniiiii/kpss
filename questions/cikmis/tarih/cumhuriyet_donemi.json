@@ -1,0 +1,32 @@
+[
+	{
+		"id": "2006_tarih_cumhuriyetdonemi_21",
+		"soru": "I. Halkevlerinin kurulması\nII. Köy Enstitülerinin açılması\nIII. Millet Mekteplerinin açılması\n\nuygulamalarından hangileri, halkın kültürel gelişmesini sağlamaya yöneliktir?",
+		"a": "Yalnız I",
+		"b": "Yalnız II",
+		"c": "I ve III",
+		"d": "II ve III",
+		"e": "I, II ve III",
+		"dogrucevap": "E"
+	},
+	{
+		"id": "2006_tarih_cumhuriyetdonemi_25",
+		"soru": "I. Boğazlar sorunu\nII. Borçlar sorunu\nIII. Nüfus değişimi (mübadele)\n\nYukarıdakilerden hangilerine Atatürk döneminde çözüm getirilmiştir?",
+		"a": "Yalnız I",
+		"b": "Yalnız II",
+		"c": "Yalnız III",
+		"d": "I ve II",
+		"e": "I, II ve III",
+		"dogrucevap": "E"
+	},
+	{
+		"id": "2006_tarih_cumhuriyetdonemi_26",
+		"soru": "I. Türk Parasını Koruma Kanunu’nun çıkarılması\nII. Âşar Vergisi’nin kaldırılması\nIII. Ziraat Bankası’ndan kredi verilmesi\n\nYukarıdakilerden hangileri, tarım kesimini rahatlatma ve üretimi artırma amacıyla doğrudan ilgilidir?",
+		"a": "Yalnız I",
+		"b": "Yalnız II",
+		"c": "Yalnız III",
+		"d": "II ve III",
+		"e": "I, II ve III",
+		"dogrucevap": "D"
+	}
+]

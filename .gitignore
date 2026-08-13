@@ -1,0 +1,23 @@
+# Node
+node_modules/
+dist/
+
+# Go
+backend/bin/
+backend/*.env
+
+# Env
+.env
+.env.local
+web/.env
+
+# OS
+.DS_Store
+
+# Editor
+.idea/
+.vscode/
+
+# Yapay zeka üretilen sorular + lokal test verisi (admin panelden üretilir)
+questions/generated/
+web/src/data/dev-tests.json

@@ -1,0 +1,72 @@
+[
+	{
+		"id": "2006_tarih_kurtulussavasi_10",
+		"soru": "Aşağıdakilerden hangisinin gerçekleştirilmesiyle ilgili kararlar Sivas Kongresi’nde alınmıştır?",
+		"a": "Batı Cephesi’nin ikiye ayrılması",
+		"b": "Anadolu ve Rumeli Müdafaa-i Hukuk Cemiyeti’nin kurulması",
+		"c": "Temsilciler Kurulu merkezinin Ankara’ya taşınması",
+		"d": "Mustafa Kemal’in meclis başkanı seçilmesi",
+		"e": "Milletvekili seçimlerinin iki yılda bir yapılması",
+		"dogrucevap": "B"
+	},
+	{
+		"id": "2006_tarih_kurtulussavasi_11",
+		"soru": "Son Osmanlı Mebuslar Meclisi’nin toplanmasında,\n\nI. Sivas Kongresi kararları,\nII. Erzurum Kongresi kararları,\nIII. TBMM’nin açılması\n\ngelişmelerinden hangilerinin hızlandırıcı etkisi olduğu savunulabilir?",
+		"a": "Yalnız I",
+		"b": "Yalnız II",
+		"c": "Yalnız III",
+		"d": "I ve II",
+		"e": "II ve III",
+		"dogrucevap": "D"
+	},
+	{
+		"id": "2006_tarih_kurtulussavasi_12",
+		"soru": "Amasya Görüşmelerine katılan Salih Paşa’nın alınan kararların resmi nitelikte olmadığını Temsilciler Kurulu’na söylemesi, kendisiyle ilgili olarak aşağıdakilerden hangisini gösterir?",
+		"a": "Tutuklanmaktan korktuğunu",
+		"b": "Alınan kararlarda etkili olduğunu",
+		"c": "Görüşmelere hükümetten gizli katıldığını",
+		"d": "Anadolu’daki ulusal harekete katılacağını",
+		"e": "Kararları, hükümetinin kabul etmemesinden endişe duyduğunu",
+		"dogrucevap": "E"
+	},
+	{
+		"id": "2006_tarih_kurtulussavasi_13",
+		"soru": "Aşağıdaki ayaklanmalardan hangisi, Kurtuluş Savaşı’nda çıkan ayaklanmalardan biri değildir?",
+		"a": "Menemen Ayaklanması",
+		"b": "Delibaş Mehmet Ayaklanması",
+		"c": "Çopur Musa Ayaklanması",
+		"d": "Şeyh Recep Ayaklanması",
+		"e": "Cemil Çeto Ayaklanması",
+		"dogrucevap": "A"
+	},
+	{
+		"id": "2006_tarih_kurtulussavasi_14",
+		"soru": "Kurtuluş Savaşı’nda,\n\nI. Güney Cephesi’nin kapanması,\nII. Anlaşma Devletleri arasında görüş ayrılığının ortaya çıkması,\nIII. Londra Konferansı’nın toplanması\n\ngelişmelerinden hangileri Ankara Antlaşması’nın sonuçları arasındadır?",
+		"a": "Yalnız I",
+		"b": "Yalnız II",
+		"c": "Yalnız III",
+		"d": "I ve II",
+		"e": "I, II ve III",
+		"dogrucevap": "D"
+	},
+	{
+		"id": "2006_tarih_kurtulussavasi_15",
+		"soru": "13 Ekim 1921 tarihinde yapılan Kars Antlaşması’nda aşağıdakilerden hangisinin etkisi yoktur?",
+		"a": "Gümrü Antlaşması",
+		"b": "Yunanlılara karşı kazanılan Sakarya Savaşı",
+		"c": "Başkomutanlık Meydan Savaşı",
+		"d": "Moskova Antlaşması",
+		"e": "Kafkas cumhuriyetlerinin Sovyet Rusya'ya bağlı olması",
+		"dogrucevap": "C"
+	},
+	{
+		"id": "2006_tarih_kurtulussavasi_9",
+		"soru": "Mustafa Kemal’in komutanlığını yaptığı,\n\nI. Derne,\nII. Anafartalar,\nIII. Conkbayırı\n\nsavaşlarından hangilerinin kazanılması İstanbul’un işgalini önlemiştir?",
+		"a": "Yalnız I",
+		"b": "Yalnız II",
+		"c": "Yalnız III",
+		"d": "I ve III",
+		"e": "II ve III",
+		"dogrucevap": "E"
+	}
+]

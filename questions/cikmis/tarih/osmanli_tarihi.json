@@ -1,0 +1,52 @@
+[
+	{
+		"id": "2006_tarih_osmanlitarihi_4",
+		"soru": "Osmanlı Devleti’nde, aşağıdakilerden hangisi hiyerarşik sıralamada diğerlerinden yüksektir?",
+		"a": "Nişancı",
+		"b": "Defterdar",
+		"c": "Kazasker",
+		"d": "Sadrazam",
+		"e": "Reisülküttap",
+		"dogrucevap": "D"
+	},
+	{
+		"id": "2006_tarih_osmanlitarihi_5",
+		"soru": "Osmanlı Devleti’nde, 18. yüzyılda Avrupa’dan getirilen uzmanlardan yararlanılarak askeri alanda ıslahat yapılması aşağıdakilerden hangisini gösterir?",
+		"a": "Avrupa’dan ilk kez borç para alındığını",
+		"b": "Avrupa’yla ekonomik ilişkilerin iyi olduğunu",
+		"c": "Avrupa’nın teknik alandaki üstünlüğünün kabul edildiğini",
+		"d": "Müslüman olmayanlara tanınan hakların genişletildiğini",
+		"e": "Saltanat sisteminde değişiklik yapıldığını",
+		"dogrucevap": "C"
+	},
+	{
+		"id": "2006_tarih_osmanlitarihi_6",
+		"soru": "Kitab-ı Bahriye adlı eseri ve yaptığı haritalarla ünlü denizci aşağıdakilerden hangisidir?",
+		"a": "Kılıç Ali Reis",
+		"b": "Piri Reis",
+		"c": "Murat Reis",
+		"d": "Seydi Ali Reis",
+		"e": "Barbaros Hayrettin",
+		"dogrucevap": "B"
+	},
+	{
+		"id": "2006_tarih_osmanlitarihi_7",
+		"soru": "Osmanlı Devleti’nde, devlet memurlarına setre, pantolon ve fes giyme zorunluluğu hangi padişah döneminde getirilmiştir?",
+		"a": "II. Mahmut",
+		"b": "III. Selim",
+		"c": "Abdülmecit",
+		"d": "I. Abdülhamit",
+		"e": "IV. Murat",
+		"dogrucevap": "A"
+	},
+	{
+		"id": "2006_tarih_osmanlitarihi_8",
+		"soru": "Aşağıdakilerden hangisi Osmanlı Devleti’nde, Tanzimat Dönemi’nde görülen gelişmelerden biridir?",
+		"a": "İlk Osmanlı matbaasının açılması",
+		"b": "Müslüman olmayanların askerlik yapabilmesi",
+		"c": "İlk resmi gazetenin çıkarılması",
+		"d": "Yeniçeri Ocağı’nın kurulması",
+		"e": "Nizam-ı Cedit Ordusu’nun kurulması",
+		"dogrucevap": "B"
+	}
+]

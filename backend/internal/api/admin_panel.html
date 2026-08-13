@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPSS Admin Paneli</title>
+<style>
+:root { --bg:#0f1420; --panel:#1a2133; --line:#2a3450; --text:#e6e9f0; --muted:#8b93a7; --acc:#4f8cff; --ok:#3fbf7f; --err:#ff5f6d; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+header { padding:18px 24px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:12px; }
+header h1 { font-size:18px; margin:0; }
+.badge { font-size:12px; padding:3px 8px; border-radius:20px; background:#2a3450; color:var(--muted); }
+.badge.dev { background:#3a2f1a; color:#ffd166; }
+main { max-width:1100px; margin:24px auto; padding:0 24px; display:grid; gap:24px; }
+section { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px; }
+section h2 { margin:0 0 16px; font-size:15px; color:var(--muted); font-weight:600; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media (max-width:760px){ .grid{grid-template-columns:1fr;} }
+label { display:block; font-size:13px; color:var(--muted); margin-bottom:4px; }
+input, select, button { width:100%; padding:9px 11px; border-radius:7px; border:1px solid var(--line); background:#0f1420; color:var(--text); font-size:14px; }
+input:focus, select:focus { outline:1px solid var(--acc); }
+button { background:var(--acc); border:none; color:#fff; cursor:pointer; font-weight:600; margin-top:6px; }
+button:hover { filter:brightness(1.1); }
+button:disabled { opacity:.5; cursor:not-allowed; }
+.btn-ghost { background:transparent; border:1px solid var(--line); color:var(--text); }
+pre { background:#0f1420; border:1px solid var(--line); border-radius:7px; padding:12px; font-size:12px; overflow:auto; max-height:260px; white-space:pre-wrap; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+th { color:var(--muted); font-weight:600; }
+.status { font-size:13px; margin-top:10px; }
+.status.err { color:var(--err); }
+.status.ok { color:var(--ok); }
+.row { display:flex; gap:10px; align-items:center; }
+.row input, .row select { margin:0; }
+.muted { color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>KPSS Admin Paneli</h1>
+  {{if .DevMode}}<span class="badge dev">DEV MOD (kimlik doğrulaması kapalı)</span>{{else}}<span class="badge">Auth aktif</span>{{end}}
+</header>
+
+<main>
+  <!-- AI Üretim -->
+  <section>
+    <h2>AI Benzer Soru Üret</h2>
+    <div class="grid">
+      <div>
+        <label>Ders</label>
+        <select id="ders"></select>
+      </div>
+      <div>
+        <label>Konu</label>
+        <select id="konu"></select>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <label>Kaynak Soru (çıkmış)</label>
+      <select id="kaynak"></select>
+    </div>
+    <div style="margin-top:12px" class="row">
+      <div style="flex:0 0 120px">
+        <label>Adet</label>
+        <input id="adet" type="number" min="1" max="10" value="3">
+      </div>
+      <div style="flex:1">
+        <label>&nbsp;</label>
+        <button id="btn-uretim">Üret ve Kaydet</button>
+      </div>
+    </div>
+    <div class="status" id="uretim-status"></div>
+    <pre id="uretim-cikti" style="display:none"></pre>
+  </section>
+
+  <!-- Test Oluştur -->
+  <section>
+    <h2>Test Oluştur</h2>
+    <div style="margin-bottom:14px">
+      <label>Test Adı</label>
+      <input id="test-isim" placeholder="Örn: Türkçe Paragraf 1">
+    </div>
+    <div class="grid">
+      <div>
+        <button id="btn-quiz">Quiz Oluştur (15 soru)</button>
+        <div class="muted" style="margin-top:6px">Seçili ders/konudan, kullanılmamış sorular</div>
+      </div>
+      <div>
+        <button id="btn-deneme">Deneme Oluştur</button>
+        <div class="muted" style="margin-top:6px">sorudagilimi.csv dağılımına göre</div>
+      </div>
+    </div>
+    <div class="status" id="test-status"></div>
+  </section>
+
+  <!-- Testler -->
+  <section>
+    <h2>Oluşturulan Testler</h2>
+    <button class="btn-ghost" id="btn-yenile" style="width:auto;padding:6px 14px">Yenile</button>
+    <div id="test-listesi" style="margin-top:12px"></div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const state = { ders: '', konu: '' };
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, {
+    headers: { 'Content-Type': 'application/json' },
+    ...opts,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'İstek başarısız');
+  return data;
+}
+
+async function doldurKonular() {
+  const topics = await api('/admin/api/konular');
+  const dersler = [...new Set(topics.map(t => t.ders))];
+  const dersSel = $('ders');
+  dersSel.innerHTML = '';
+  for (const d of dersler) {
+    const opt = document.createElement('option');
+    opt.value = d; opt.textContent = d;
+    dersSel.appendChild(opt);
+  }
+  if (dersler.length) {
+    state.ders = dersler[0];
+    doldurKonularIcin();
+  }
+}
+
+async function doldurKonularIcin() {
+  const topics = await api('/admin/api/konular');
+  const konular = topics.filter(t => t.ders === state.ders).map(t => t.konu);
+  const konuSel = $('konu');
+  konuSel.innerHTML = '';
+  for (const k of konular) {
+    const opt = document.createElement('option');
+    opt.value = k; opt.textContent = k + ` (cikmis + generated)`;
+    konuSel.appendChild(opt);
+  }
+  state.konu = konular[0] || '';
+  await doldurKaynak();
+}
+
+async function doldurKaynak() {
+  if (!state.ders || !state.konu) { $('kaynak').innerHTML = ''; return; }
+  const sorular = await api(`/admin/api/cikmis?ders=${encodeURIComponent(state.ders)}&konu=${encodeURIComponent(state.konu)}`);
+  const kaynakSel = $('kaynak');
+  kaynakSel.innerHTML = '';
+  if (!sorular.length) {
+    kaynakSel.innerHTML = '<option value="">Bu konuda çıkmış soru yok</option>';
+    return;
+  }
+  for (const q of sorular) {
+    const opt = document.createElement('option');
+    opt.value = q.id;
+    opt.textContent = q.soru.slice(0, 80);
+    kaynakSel.appendChild(opt);
+  }
+}
+
+$('ders').addEventListener('change', () => { state.ders = $('ders').value; doldurKonularIcin(); });
+$('konu').addEventListener('change', () => { state.konu = $('konu').value; doldurKaynak(); });
+
+$('btn-uretim').addEventListener('click', async () => {
+  const btn = $('btn-uretim');
+  btn.disabled = true;
+  const st = $('uretim-status'); const cikti = $('uretim-cikti');
+  st.className = 'status'; st.textContent = 'Üretiliyor (AI yanıtı bekleniyor)...';
+  try {
+    const qs = await api('/admin/api/uretim', {
+      method: 'POST',
+      body: JSON.stringify({
+        kaynak_kimlik: $('kaynak').value,
+        ders: state.ders,
+        konu: state.konu,
+        adet: parseInt($('adet').value, 10) || 1,
+      }),
+    });
+    st.className = 'status ok';
+    st.textContent = `${qs.length} soru üretildi ve kaydedildi.`;
+    cikti.style.display = 'block';
+    cikti.textContent = JSON.stringify(qs.map(q => ({ id: q.id, soru: q.soru, dogru: q.dogrucevap })), null, 2);
+    yukleTestler();
+  } catch (e) {
+    st.className = 'status err';
+    st.textContent = e.message;
+    cikti.style.display = 'none';
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+async function yukleTestler() {
+  const el = $('test-listesi');
+  try {
+    const tests = await api('/admin/api/testler');
+    if (!tests.length) { el.innerHTML = '<div class="muted">Henüz test yok.</div>'; return; }
+    let html = '<table><tr><th>Ad</th><th>Tip</th><th>Ders</th><th>Konu</th><th>Soru</th><th>ID</th></tr>';
+    for (const t of tests) {
+      html += `<tr>
+        <td>${escapeHtml(t.isim)}</td>
+        <td>${escapeHtml(t.type)}</td>
+        <td>${escapeHtml(t.ders)}</td>
+        <td>${escapeHtml(t.konu || '-')}</td>
+        <td>${(t.question_ids || []).length}</td>
+        <td class="muted">${escapeHtml(t.id)}</td>
+      </tr>`;
+    }
+    html += '</table>';
+    el.innerHTML = html;
+  } catch (e) {
+    el.innerHTML = `<div class="status err">${escapeHtml(e.message)}</div>`;
+  }
+}
+
+async function testOlustur(tip) {
+  const st = $('test-status');
+  st.className = 'status'; st.textContent = 'Oluşturuluyor...';
+  try {
+    const body = { tip, isim: $('test-isim').value || (tip === 'quiz' ? 'Quiz' : 'Deneme') };
+    if (tip === 'quiz') {
+      body.ders = state.ders;
+      body.konu = state.konu;
+    }
+    const t = await api('/admin/api/testler', { method: 'POST', body: JSON.stringify(body) });
+    st.className = 'status ok';
+    st.textContent = `Test oluşturuldu: ${t.isim} (${(t.question_ids || []).length} soru, id=${t.id})`;
+    $('test-isim').value = '';
+    yukleTestler();
+  } catch (e) {
+    st.className = 'status err';
+    st.textContent = e.message;
+  }
+}
+
+$('btn-quiz').addEventListener('click', () => testOlustur('quiz'));
+$('btn-deneme').addEventListener('click', () => testOlustur('deneme'));
+$('btn-yenile').addEventListener('click', yukleTestler);
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+(async () => {
+  try {
+    await doldurKonular();
+    await yukleTestler();
+  } catch (e) {
+    document.body.innerHTML = `<div style="padding:40px;color:var(--err)">Panel yüklenemedi: ${escapeHtml(e.message)}</div>`;
+  }
+})();
+</script>
+</body>
+</html>
