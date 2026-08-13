@@ -43,6 +43,7 @@ export interface Attempt {
   wrong: number;
   blank: number;
   net: number;
+  duration_sec?: number;
   test_isim?: string;
   created_at?: string;
 }

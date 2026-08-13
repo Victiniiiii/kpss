@@ -7,6 +7,7 @@ import type { DersData } from './questions';
 
 const testModules = import.meta.glob<{ default: Test[] }>('/src/data/dev-tests.json');
 const generatedModules = import.meta.glob<{ default: DersData }>('/src/data/*/generated.json');
+const cikmisModules = import.meta.glob<{ default: DersData }>('/src/data/*/cikmis.json');
 
 function mapRow(r: Record<string, unknown>): Test {
   return {
@@ -57,13 +58,17 @@ export async function loadDenemeler(): Promise<Test[]> {
 
 // Sorular generated havuzunda saklı; id'leri Question nesnesine çözer.
 // Testteki sırayı korur; eksik/kilitlememiş id'leri atlar.
+// Önce generated, bulunamazsa cikmis aranır (testler genelde generated'dan kurulur).
 export async function resolveTestQuestions(t: Test): Promise<Question[]> {
   const wanted = new Set(t.question_ids);
   if (wanted.size === 0) return [];
 
   const byID = new Map<string, Question>();
-  for (const key of Object.keys(generatedModules)) {
-    const data = await generatedModules[key]();
+  for (const [key, loader] of [
+    ...Object.entries(generatedModules),
+    ...Object.entries(cikmisModules),
+  ]) {
+    const data = await loader();
     for (const konu of Object.keys(data.default)) {
       for (const q of data.default[konu]) {
         if (wanted.has(q.id) && !byID.has(q.id)) {

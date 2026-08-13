@@ -5,6 +5,8 @@ import { api } from '../api';
 import type { Question } from '../lib/types';
 import {
   setSession,
+  setResult,
+  buildResult,
   shuffle,
   formatDuration,
   OPTION_LABELS,
@@ -108,13 +110,15 @@ registerRoute('/coz', {
 
     const finish = () => {
       clearInterval(timerInt);
-      setSession({
+      const session = {
         questions,
         answers: answers.slice(),
         title,
         startedAt: startTime,
         testId,
-      });
+      };
+      setSession(session);
+      setResult(buildResult(session));
       navigate('/sonuc');
     };
 

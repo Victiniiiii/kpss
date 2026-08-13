@@ -2,11 +2,40 @@ import { registerRoute, navigate, type ViewParams } from '../router';
 import { loadKonuTests } from '../lib/tests';
 import { api, type Attempt } from '../api';
 import { getSessionUser } from '../auth';
+import { getSession, getResult, formatDuration } from '../lib/session';
 import { escapeHtml } from './auth';
 
-// Test bazlı en son deneme sonucu (Supabase attempts — üyelik gerekir).
+// Test bazlı en son deneme sonucu: önce mevcut oturum (az önce çözülen),
+// sonra Supabase attempts (üyelik gerekir).
+function fmtStats(a: Attempt): string {
+  const parts = [
+    `<span class="ok">✓${a.correct}</span>`,
+    `<span class="bad">✗${a.wrong}</span>`,
+    `<span class="muted">–${a.blank}</span>`,
+  ];
+  if (a.duration_sec != null) {
+    parts.push(`<span class="muted">⏱${formatDuration(a.duration_sec)}</span>`);
+  }
+  return parts.join(' ');
+}
+
 async function loadAttemptMap(): Promise<Map<string, Attempt>> {
   const map = new Map<string, Attempt>();
+
+  // Az önce çözülmüş testin sonucu (oturum belleği) önceliklidir.
+  const session = getSession();
+  const result = getResult();
+  if (session?.testId && result) {
+    map.set(session.testId, {
+      test_id: session.testId,
+      correct: result.correct,
+      wrong: result.wrong,
+      blank: result.blank,
+      net: result.net,
+      duration_sec: result.durationSec,
+    });
+  }
+
   const user = await getSessionUser();
   if (!user) return map;
   try {
@@ -19,15 +48,6 @@ async function loadAttemptMap(): Promise<Map<string, Attempt>> {
     // Üyeliğe bağlı bilgi; hata olursa sessiz geç (401 gibi).
   }
   return map;
-}
-
-function fmtStats(a: Attempt): string {
-  const parts = [
-    `<span class="ok">✓${a.correct}</span>`,
-    `<span class="bad">✗${a.wrong}</span>`,
-    `<span class="muted">–${a.blank}</span>`,
-  ];
-  return parts.join(' ');
 }
 
 registerRoute('/testler', {
