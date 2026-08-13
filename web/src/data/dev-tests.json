@@ -1,0 +1,42 @@
+[
+	{
+		"id": "2514799c-25c0-49e3-bda7-3bc84f398dda",
+		"isim": "Quiz",
+		"type": "quiz",
+		"ders": "tarih",
+		"konu": "ataturk_ilke_ve_inkilaplari",
+		"question_ids": [
+			"gen-tarih-ataturk_ilke_ve_inkilaplari-1786660858062126699",
+			"gen-tarih-ataturk_ilke_ve_inkilaplari-1786660858062126700",
+			"gen-tarih-ataturk_ilke_ve_inkilaplari-1786660858062126701",
+			"gen-tarih-ataturk_ilke_ve_inkilaplari-1786660898058595439",
+			"gen-tarih-ataturk_ilke_ve_inkilaplari-1786660898058595440",
+			"gen-tarih-ataturk_ilke_ve_inkilaplari-1786660898058595441",
+			"gen-tarih-ataturk_ilke_ve_inkilaplari-1786660898058595442",
+			"gen-tarih-ataturk_ilke_ve_inkilaplari-1786660898058595443",
+			"gen-tarih-ataturk_ilke_ve_inkilaplari-1786660898058595444",
+			"gen-tarih-ataturk_ilke_ve_inkilaplari-1786660898058595445"
+		],
+		"duration_min": 0
+	},
+	{
+		"id": "98891708-989a-49ca-9366-d309fbf003bf",
+		"isim": "Coğrafya Turkiye Ekonomik Cografyasi Testi 1",
+		"type": "quiz",
+		"ders": "cografya",
+		"konu": "turkiye_ekonomik_cografyasi",
+		"question_ids": [
+			"gen-cografya-turkiye_ekonomik_cografyasi-1786661986531199850",
+			"gen-cografya-turkiye_ekonomik_cografyasi-1786661986531199851",
+			"gen-cografya-turkiye_ekonomik_cografyasi-1786661986531199852",
+			"gen-cografya-turkiye_ekonomik_cografyasi-1786661986531199853",
+			"gen-cografya-turkiye_ekonomik_cografyasi-1786661986531199854",
+			"gen-cografya-turkiye_ekonomik_cografyasi-1786661986531199855",
+			"gen-cografya-turkiye_ekonomik_cografyasi-1786661986531199856",
+			"gen-cografya-turkiye_ekonomik_cografyasi-1786661986531199857",
+			"gen-cografya-turkiye_ekonomik_cografyasi-1786661986531199858",
+			"gen-cografya-turkiye_ekonomik_cografyasi-1786661986531199859"
+		],
+		"duration_min": 0
+	}
+]

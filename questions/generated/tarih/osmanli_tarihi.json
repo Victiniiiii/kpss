@@ -1,0 +1,41 @@
+[
+	{
+		"id": "gen-tarih-1786659313546794493",
+		"soru": "Osmanlı Devleti'nde, Hint Deniz Seferleri'ni gerçekleştiren ve 'Mir'atü'l-Memalik' adlı eseriyle tanınan ünlü Türk denizcisi aşağıdakilerden hangisidir?",
+		"a": "Piri Reis",
+		"b": "Seydi Ali Reis",
+		"c": "Turgut Reis",
+		"d": "Kılıç Ali Reis",
+		"e": "Uç Ali Reis",
+		"dogrucevap": "B",
+		"ders": "tarih",
+		"konu": "osmanli_tarihi",
+		"kaynak": "generated"
+	},
+	{
+		"id": "gen-tarih-1786659313546794494",
+		"soru": "Preveze Deniz Zaferi'ni kazanarak Akdeniz'i Türk gölü haline getiren ve Kanuni Sultan Süleyman döneminde Kaptan-ı Deryalık yapan ünlü Türk denizcisi aşağıdakilerden hangisidir?",
+		"a": "Seydi Ali Reis",
+		"b": "Turgut Reis",
+		"c": "Barbaros Hayrettin Paşa",
+		"d": "Piri Reis",
+		"e": "Kılıç Ali Reis",
+		"dogrucevap": "C",
+		"ders": "tarih",
+		"konu": "osmanli_tarihi",
+		"kaynak": "generated"
+	},
+	{
+		"id": "gen-tarih-1786659313546794495",
+		"soru": "Kanuni Sultan Süleyman döneminde Cerbe Deniz Savaşı'nı kazanan ve Osmanlı'nın Kuzey Afrika'daki egemenliğini pekiştiren ünlü denizci aşağıdakilerden hangisidir?",
+		"a": "Turgut Reis",
+		"b": "Piri Reis",
+		"c": "Seydi Ali Reis",
+		"d": "Kemal Reis",
+		"e": "Murat Reis",
+		"dogrucevap": "A",
+		"ders": "tarih",
+		"konu": "osmanli_tarihi",
+		"kaynak": "generated"
+	}
+]

@@ -18,7 +18,4 @@ web/.env
 .idea/
 .vscode/
 
-# Yapay zeka üretilen sorular + lokal test verisi (admin panelden üretilir)
-questions/generated/
-web/src/data/dev-tests.json
 kaydedilecekler.md

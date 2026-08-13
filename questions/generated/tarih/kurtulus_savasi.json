@@ -1,0 +1,41 @@
+[
+	{
+		"id": "gen-tarih-1786659460322518021",
+		"soru": "Kurtuluş Savaşı sürecinde, ulusal örgütlenmeyi tüm vatanı kapsayacak şekilde tek bir çatı altında birleştirme kararı ilk olarak aşağıdakilerden hangisinde alınmıştır?",
+		"a": "Amasya Genelgesi",
+		"b": "Erzurum Kongresi",
+		"c": "Sivas Kongresi",
+		"d": "Amasya Görüşmeleri",
+		"e": "Büyük Taarruz",
+		"dogrucevap": "C",
+		"ders": "tarih",
+		"konu": "kurtulus_savasi",
+		"kaynak": "generated"
+	},
+	{
+		"id": "gen-tarih-1786659460322518022",
+		"soru": "Milli Mücadele döneminde, Temsilciler Kurulu’nun yürütme yetkisini ilk kez kullanarak Ali Fuat Paşa’yı Batı Cephesi Komutanlığı’na ataması hangi gelişmeden sonra gerçekleşmiştir?",
+		"a": "Amasya Genelgesi'nin yayımlanması",
+		"b": "Erzurum Kongresi'nin toplanması",
+		"c": "Sivas Kongresi'nin toplanması",
+		"d": "I. TBMM'nin açılması",
+		"e": "Bilecik Görüşmesi",
+		"dogrucevap": "C",
+		"ders": "tarih",
+		"konu": "kurtulus_savasi",
+		"kaynak": "generated"
+	},
+	{
+		"id": "gen-tarih-1786659460322518023",
+		"soru": "Aşağıdakilerden hangisi Sivas Kongresi’nde alınan kararlardan biri değildir?",
+		"a": "Tüm milli cemiyetlerin tek çatı altında birleştirilmesi",
+		"b": "İrade-i Milliye gazetesinin çıkarılması",
+		"c": "Manda ve himayenin kesin olarak reddedilmesi",
+		"d": "Misak-ı Milli kararlarının mecliste kabul edilmesi",
+		"e": "Ali Fuat Paşa'nın Batı Cephesi Komutanlığı'na atanması",
+		"dogrucevap": "D",
+		"ders": "tarih",
+		"konu": "kurtulus_savasi",
+		"kaynak": "generated"
+	}
+]
